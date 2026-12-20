@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтройГрад — Объекты и заявки</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-light">
+    <div class="container">
+        <a class="navbar-brand font-weight-bold" href="index.html">
+            <img src="favicon.svg" alt="Логотип СтройГрад">
+            СтройГрад
+        </a>
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="form.html">Расчёт сметы</a></li>
+            <li class="nav-item active"><a class="nav-link" href="list.html">Объекты</a></li>
+        </ul>
+        <a class="navbar-phone mr-3" href="tel:+74957804512">+7 (495) 780-45-12</a>
+        <a class="btn btn-outline-dark" href="form.html">Оставить заявку</a>
+    </div>
+</nav>
+
+<main id="main-container" class="container mt-5 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div class="mb-2 mb-md-0">
+            <h2 class="mb-1">Реестр строительных объектов и заявок</h2>
+            <p class="text-muted small text-uppercase mb-0">Активные стройплощадки и сметная стоимость</p>
+        </div>
+        <div>
+            <a href="index.html" class="btn btn-outline-secondary mr-2">← На главную</a>
+            <a href="form.html" class="btn btn-primary">Добавить объект</a>
+        </div>
+    </div>
+
+    <div class="table-card table-responsive">
+        <table class="table table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Наименование объекта</th>
+                    <th>Заказчик</th>
+                    <th>Тип работ</th>
+                    <th>Площадь</th>
+                    <th>Смета (₽)</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SG-101</td>
+                    <td><a class="object-link" href="form.html">Коттедж «Сосновый Берег»</a></td>
+                    <td>Соколов А.В.</td>
+                    <td>Коттедж</td>
+                    <td>245 м²</td>
+                    <td>14 200 000 ₽</td>
+                    <td><span class="badge badge-warning">В работе</span></td>
+                </tr>
+                <tr>
+                    <td>SG-102</td>
+                    <td><a class="object-link" href="form.html">Логистический терминал «Север»</a></td>
+                    <td>ООО «ТрансЛогистик»</td>
+                    <td>Склад / Ангар</td>
+                    <td>1 450 м²</td>
+                    <td>65 250 000 ₽</td>
+                    <td><span class="badge badge-warning">В работе</span></td>
+                </tr>
+                <tr>
+                    <td>SG-103</td>
+                    <td><a class="object-link" href="form.html">Офисный центр «Меридиан»</a></td>
+                    <td>АО «ИнвестСтрой»</td>
+                    <td>Коммерческое здание</td>
+                    <td>860 м²</td>
+                    <td>47 300 000 ₽</td>
+                    <td><span class="badge badge-info">Проектирование</span></td>
+                </tr>
+                <tr>
+                    <td>SG-104</td>
+                    <td><a class="object-link" href="form.html">Загородный дом в КП «Дубрава»</a></td>
+                    <td>Морозова Е.Д.</td>
+                    <td>Частный дом</td>
+                    <td>180 м²</td>
+                    <td>11 500 000 ₽</td>
+                    <td><span class="badge badge-success">Сдан</span></td>
+                </tr>
+                <tr>
+                    <td>SG-105</td>
+                    <td><a class="object-link" href="form.html">Реконструкция фасада ТЦ «Атриум»</a></td>
+                    <td>ИП Кравцов Д.Н.</td>
+                    <td>Реконструкция</td>
+                    <td>420 м²</td>
+                    <td>12 600 000 ₽</td>
+                    <td><span class="badge badge-warning">В работе</span></td>
+                </tr>
+                <tr>
+                    <td>SG-106</td>
+                    <td><a class="object-link" href="form.html">Гостевой дом «Усадьба»</a></td>
+                    <td>Волков И.Н.</td>
+                    <td>Частный дом</td>
+                    <td>130 м²</td>
+                    <td>7 150 000 ₽</td>
+                    <td><span class="badge badge-primary">Новая заявка</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+        <div class="footer-links mb-2">
+            <a href="index.html">Главная</a>
+            <a href="form.html">Расчёт сметы</a>
+            <a href="list.html">Объекты</a>
+            <a href="tel:+74957804512">+7 (495) 780-45-12</a>
+        </div>
+        <p class="mb-0">СтройГрад • Проектирование и строительство зданий. © 2026</p>
+    </div>
+</footer>
+</body>
+</html>

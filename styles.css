@@ -1,0 +1,604 @@
+/* ==========================================================================
+   Задание 4 — Стилизация, изображения, переходы и подготовка к GitHub Pages
+   Цветовая палитра макета «СтройГрад» из Задания 1:
+   - Тёмно-синий основной: #0f172a / #1e293b
+   - Акцентный янтарно-жёлтый: #f59e0b / #fbbf24
+   - Светлый фон страницы: #f1f5f9 / #f8fafc
+   - Нейтральные границы и текст: #e2e8f0, #64748b, #0f172a
+   ========================================================================== */
+
+:root {
+    --sg-dark: #0f172a;
+    --sg-dark-soft: #1e293b;
+    --sg-accent: #f59e0b;
+    --sg-accent-hover: #fbbf24;
+    --sg-bg: #f1f5f9;
+    --sg-surface: #ffffff;
+    --sg-border: #e2e8f0;
+    --sg-text: #0f172a;
+    --sg-muted: #64748b;
+    --sg-radius: 12px;
+    --sg-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --sg-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+/* ---------- Базовые стили ---------- */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--sg-text);
+    background-color: var(--sg-bg);
+    margin: 0;
+}
+
+#main-container {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--sg-dark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+p.text-muted {
+    color: var(--sg-muted) !important;
+}
+
+/* ---------- Навигационная панель (Header) ---------- */
+.navbar.bg-light {
+    background-color: var(--sg-dark) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 0;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff !important;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.navbar-brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: block;
+}
+
+.navbar-brand:hover {
+    color: var(--sg-accent-hover) !important;
+}
+
+.navbar-nav .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 14px !important;
+    margin-right: 4px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-nav .nav-item.active .nav-link {
+    color: var(--sg-accent-hover) !important;
+    background-color: rgba(245, 158, 11, 0.14);
+    font-weight: 600;
+}
+
+.navbar-phone {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-phone:hover {
+    color: var(--sg-accent-hover);
+    text-decoration: none;
+}
+
+.navbar .btn-outline-dark {
+    background-color: var(--sg-accent);
+    border: 1px solid var(--sg-accent);
+    color: var(--sg-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.navbar .btn-outline-dark:hover {
+    background-color: var(--sg-accent-hover);
+    border-color: var(--sg-accent-hover);
+    color: var(--sg-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--sg-accent);
+    border-color: var(--sg-accent);
+    color: var(--sg-dark);
+    font-weight: 700;
+    padding: 10px 22px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--sg-accent-hover);
+    border-color: var(--sg-accent-hover);
+    color: var(--sg-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.32);
+}
+
+.btn-outline-secondary {
+    border-color: #cbd5e1;
+    color: var(--sg-dark-soft);
+    font-weight: 600;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--sg-dark);
+    border-color: var(--sg-dark);
+    color: #ffffff;
+}
+
+/* ---------- Hero-секция (Главная страница) ---------- */
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #273549 100%);
+    border-radius: 16px;
+    box-shadow: var(--sg-shadow-lg);
+    padding: 56px 48px !important;
+}
+
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%);
+    pointer-events: none;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--sg-accent-hover);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.hero-banner h1.display-4 {
+    color: #ffffff;
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 780px;
+}
+
+.hero-banner .lead {
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    max-width: 680px;
+    margin-bottom: 28px;
+}
+
+.hero-banner .btn-dark {
+    background-color: var(--sg-accent);
+    border-color: var(--sg-accent);
+    color: var(--sg-dark);
+    font-weight: 700;
+    padding: 12px 24px;
+}
+
+.hero-banner .btn-dark:hover {
+    background-color: var(--sg-accent-hover);
+    border-color: var(--sg-accent-hover);
+    color: var(--sg-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+}
+
+.hero-banner .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    padding: 12px 24px;
+}
+
+.hero-banner .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* ---------- Карточки показателей (KPI) ---------- */
+.card {
+    background-color: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: var(--sg-radius);
+    box-shadow: var(--sg-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card {
+    border-top: 3px solid var(--sg-accent);
+    padding: 20px 16px !important;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.kpi-card h4 {
+    color: var(--sg-dark);
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.kpi-card p {
+    font-size: 0.85rem;
+    color: var(--sg-muted);
+    font-weight: 500;
+}
+
+/* ---------- Карточки направлений строительства ---------- */
+.section-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--sg-dark);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    background-color: var(--sg-accent);
+    border-radius: 2px;
+    margin-top: 8px;
+}
+
+.service-card {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    border-color: #cbd5e1;
+}
+
+.service-media {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background-color: var(--sg-dark-soft);
+}
+
+.service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.service-card:hover .service-media img {
+    transform: scale(1.04);
+}
+
+.service-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--sg-accent);
+    color: var(--sg-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+.service-price {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: rgba(15, 23, 42, 0.8);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.service-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.service-card .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.service-card .card-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* ---------- Этапы сотрудничества ---------- */
+.steps-box {
+    background-color: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: var(--sg-shadow);
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: var(--sg-accent);
+    color: var(--sg-dark);
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Страница формы (form.html) ---------- */
+.form-card {
+    background-color: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--sg-shadow);
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sg-dark-soft);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    height: auto;
+    font-size: 0.95rem;
+    color: var(--sg-dark);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--sg-accent);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+.rates-card {
+    border-top: 4px solid var(--sg-dark);
+    background-color: var(--sg-surface);
+}
+
+.rates-card h4 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.rates-card ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--sg-border);
+    font-size: 0.92rem;
+}
+
+.rates-card ul li:last-child {
+    border-bottom: none;
+}
+
+.rates-card ul li strong {
+    color: var(--sg-dark);
+    white-space: nowrap;
+}
+
+/* ---------- Страница реестра объектов (list.html) ---------- */
+.table-card {
+    background-color: var(--sg-surface);
+    border: 1px solid var(--sg-border);
+    border-radius: 14px;
+    box-shadow: var(--sg-shadow);
+    overflow: hidden;
+}
+
+.table-card .table {
+    margin-bottom: 0;
+    border: none;
+}
+
+.table-card thead.thead-light th {
+    background-color: var(--sg-dark);
+    color: #f8fafc;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+
+.table-card tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-color: var(--sg-border);
+    border-left: none;
+    border-right: none;
+    font-size: 0.92rem;
+    color: var(--sg-dark-soft);
+}
+
+.table-card tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.table-card tbody tr:hover {
+    background-color: #fffbeb;
+}
+
+.table-card tbody td:first-child {
+    font-weight: 700;
+    color: var(--sg-dark);
+    white-space: nowrap;
+}
+
+.table-card tbody td:nth-child(6) {
+    font-weight: 700;
+    color: var(--sg-dark);
+    white-space: nowrap;
+}
+
+.object-link {
+    color: var(--sg-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.object-link:hover {
+    color: #b45309;
+    text-decoration: underline;
+}
+
+/* ---------- Бейджи статусов ---------- */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.badge-info {
+    background-color: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+}
+
+.badge-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.badge-primary {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+/* ---------- Подвал (Footer) ---------- */
+footer.bg-dark {
+    background-color: var(--sg-dark) !important;
+    border-top: 3px solid var(--sg-accent);
+    color: #94a3b8 !important;
+    font-size: 0.9rem;
+}
+
+footer.bg-dark p {
+    color: #cbd5e1;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    margin: 0 10px;
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--sg-accent-hover);
+    text-decoration: underline;
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 767.98px) {
+    .hero-banner {
+        padding: 36px 24px !important;
+    }
+
+    .hero-banner h1.display-4 {
+        font-size: 1.9rem;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .navbar-phone {
+        display: none;
+    }
+}
